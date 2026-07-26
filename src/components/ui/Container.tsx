@@ -6,7 +6,7 @@ interface Props {
 
 export default function Container({ children }: Props) {
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-8 lg:px-16">
+    <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10 xl:px-0">
       {children}
     </div>
   );
