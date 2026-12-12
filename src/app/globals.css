@@ -3,12 +3,53 @@
 :root {
   --background: #f7f6f3;
   --foreground: #111111;
-
   --muted: #6b7280;
-
   --card: #ffffff;
-
   --border: #e5e7eb;
+}
+
+@theme {
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-kenburns: kenburns 24s ease-out forwards;
+  --animate-scroll-dot: scroll-dot 2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -60px) scale(1.1); }
+    66% { transform: translate(-30px, 30px) scale(0.95); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.15); }
+    to { transform: scale(1); }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+}
+
+/* Outlined text: stroke follows the text color utility, fill stays transparent. */
+/* Text link with an underline that draws in on hover. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@utility text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
 }
 
 *,
@@ -17,41 +58,83 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Lenis handles smooth scrolling; native smooth scroll would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-
   overflow-x: hidden;
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Film-grain texture for depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-button {
-  cursor: pointer;
-  font: inherit;
+/* Custom cursor (enabled only on fine pointers via JS) */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
+/* Base element styles live in a layer so Tailwind utilities can override them. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-section {
-  position: relative;
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  section {
+    position: relative;
+  }
+
+  /* Visible keyboard focus: dark ring with a light gap, readable on light and dark sections. */
+  :focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
 }
 
 ::selection {
   background: black;
   color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
