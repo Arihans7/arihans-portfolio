@@ -24,7 +24,7 @@ const projects: MiniProject[] = [
     title: "ExamFlow",
     type: "Exam Management System",
     description:
-      "Role-based exam timetable platform. Admins create and manage exams; students only see the timetable for their own year and section, enforced on the server.",
+      "Role-based exam platform. Teachers schedule exams, manage rooms and auto-generate clash-free seating plans; students see an admit card with their room, seat and own timetable.",
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     github: "https://github.com/Arihans7/exam-management-system",
     live: "https://exam-management-system-psi.vercel.app",
@@ -41,8 +41,8 @@ const projects: MiniProject[] = [
     title: "Expense Tracker",
     type: "Full Stack Web App",
     description:
-      "Track daily spending with categories and a live summary, backed by a REST API and MongoDB with seed data for quick demos.",
-    tech: ["React", "Express", "MongoDB", "REST API"],
+      "Log daily spending by category and see the total plus a live pie-chart breakdown. Backed by an Express REST API with a MongoDB category summary and seed data for quick demos.",
+    tech: ["React", "Express", "MongoDB", "Chart.js"],
     github: "https://github.com/Arihans7/expense-tracker",
   },
 ];
@@ -106,9 +106,10 @@ export default function MoreProjects() {
 
               <h4 className="mt-6 text-2xl font-bold">{project.title}</h4>
               <p className="mt-1 text-sm text-neutral-500">{project.type}</p>
-              <p className="mt-5 flex-1 leading-7 text-neutral-600">{project.description}</p>
+              <p className="mt-5 leading-7 text-neutral-600">{project.description}</p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              {/* mt-auto pins tags + links to the card bottom so the buttons line up across cards */}
+              <div className="mt-auto flex flex-wrap content-start gap-2 pt-6 lg:min-h-[5.75rem]">
                 {project.tech.map((tech) => (
                   <span key={tech} className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-700">
                     {tech}

@@ -25,6 +25,12 @@ import {
   Upload,
   User,
   UserCog,
+  Layers,
+  Box,
+  Focus,
+  GraduationCap,
+  Zap,
+  MousePointerClick,
   type LucideIcon,
 } from "lucide-react";
 
@@ -56,6 +62,12 @@ export const ICONS = {
   Upload,
   User,
   UserCog,
+  Layers,
+  Box,
+  Focus,
+  GraduationCap,
+  Zap,
+  MousePointerClick,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

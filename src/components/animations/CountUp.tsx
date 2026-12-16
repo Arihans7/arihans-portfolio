@@ -36,7 +36,7 @@ export default function CountUp({
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {String(value).padStart(pad, "0")}
+      {value >= 1000 ? value.toLocaleString("en-US") : String(value).padStart(pad, "0")}
       {suffix}
     </span>
   );

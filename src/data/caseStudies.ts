@@ -279,6 +279,125 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
+    slug: "anatomica",
+    title: "Anatomica",
+    eyebrow: "3D / Interactive Product Case Study",
+    tagline:
+      "An interactive 3D atlas of the human body for medical students: 1,658 named structures you can dissect layer by layer, search, isolate and quiz yourself on, right in the browser.",
+    heroImage: "/images/anatomica.webp",
+    stack: ["React", "TypeScript", "Vite", "Three.js", "React Three Fiber", "three-mesh-bvh", "Zustand", "Tailwind CSS"],
+    github: "https://github.com/Arihans7/anatomica-3d",
+    live: "https://anatomica-3d-lake.vercel.app",
+    problem: {
+      eyebrow: "The Problem",
+      title: "Anatomy is three-dimensional, but most students learn it from flat pages.",
+      description:
+        "Textbook diagrams show one fixed angle, and cadaver labs are limited and expensive. Students struggle to picture how muscles, organs, vessels and bones sit on top of each other, and most free 3D viewers are either too slow for an ordinary laptop or too shallow to study from.",
+      image: "/images/anatomica-detail.webp",
+      imageAlt: "Anatomica organs layer framed on the thorax, showing the rib cage, heart, vessels and abdominal organs",
+    },
+    solution: {
+      title: "A full anatomical model you can take apart in the browser.",
+      description:
+        "Anatomica turns the open BodyParts3D dataset into a fast, study-focused atlas: no install, no plugins, and every structure is named, searchable and explained.",
+      items: [
+        {
+          title: "Layer-by-Layer Dissection",
+          description:
+            "Peel the body back from surface to muscles, organs, vessels and nerves, down to the bones.",
+        },
+        {
+          title: "Learn Every Structure",
+          description:
+            "Click or search any of 1,658 structures to see its tissue, region, side, FMA ID, teaching notes and nearby structures.",
+        },
+        {
+          title: "Test Yourself",
+          description:
+            "An Identify quiz highlights a structure in x-ray view and asks you to pick its name from four nearby options.",
+        },
+      ],
+    },
+    features: {
+      title: "Built for studying, not just for looking.",
+      description:
+        "Every control maps to how students actually revise: isolate a structure, see it in context, then test recall.",
+      items: [
+        { title: "Interactive 3D Body", desc: "2,217 meshes across 1,658 named structures. Rotate, zoom toward the cursor and pan, with precise hover and click picking on every structure.", icon: "Box", large: true },
+        { title: "Dissect Layers", desc: "Surface → muscles → organs → vessels & nerves → bones.", icon: "Layers" },
+        { title: "Instant Search", desc: "Find any structure by name. Press / from anywhere.", icon: "Search" },
+        { title: "Isolate, Focus & Hide", desc: "X-ray everything except the selected structure (I), frame it (F) or hide it (H), so a single nerve or vessel is easy to follow.", icon: "Focus", wide: true },
+        { title: "10 Body Systems", desc: "Toggle any system, or show one system only.", icon: "ListChecks" },
+        { title: "Identify Quiz", desc: "Multiple-choice recall practice using structures from the same system.", icon: "GraduationCap" },
+      ],
+    },
+    architecture: {
+      title: "An offline asset pipeline feeding a lean WebGL renderer.",
+      description:
+        "The heavy work happens once at build time, so the browser only loads one compressed model and draws it in a handful of calls.",
+      items: [
+        { icon: "Database", title: "BodyParts3D Dataset", description: "Raw OBJ meshes for every structure, from The Database Center for Life Science." },
+        { icon: "Server", title: "Build Script", description: "Classifies each structure by system, tissue and region, then simplifies it with meshoptimizer." },
+        { icon: "Upload", title: "Compressed GLB", description: "One meshopt-compressed glTF of about 16 MB, plus a structures.json index." },
+        { icon: "Monitor", title: "React Three Fiber", description: "A React 19 + TypeScript scene with Drei controls, post-processing and Zustand state." },
+        { icon: "Zap", title: "Batched Rendering", description: "Each tissue type is one THREE.BatchedMesh, so the whole body is about 15 draw calls." },
+        { icon: "MousePointerClick", title: "BVH Picking Layer", description: "Hidden per-structure meshes with three-mesh-bvh give exact hover and click." },
+      ],
+    },
+    workflow: {
+      title: "How a study session flows.",
+      description: "From the first click to testing yourself, in six steps.",
+      items: [
+        { icon: "Layers", title: "Choose a Layer", description: "Start at the surface and dissect down to the level you are studying." },
+        { icon: "ListChecks", title: "Filter Systems", description: "Show only the systems you need, such as the nervous system or skeleton." },
+        { icon: "Search", title: "Find a Structure", description: "Click it in 3D or search for it by name." },
+        { icon: "BookOpen", title: "Read the Details", description: "Tissue, region, side, FMA ID, teaching notes and neighbours." },
+        { icon: "Focus", title: "Isolate It", description: "X-ray the rest of the body to see its exact shape and position." },
+        { icon: "GraduationCap", title: "Quiz Yourself", description: "Switch to Identify mode and check what you remember." },
+      ],
+    },
+    metrics: {
+      title: "The project in numbers.",
+      description: "Measured from the codebase and the build pipeline.",
+      items: [
+        { value: "1,658", count: { to: 1658 }, label: "Named Structures" },
+        { value: "2,217", count: { to: 2217 }, label: "3D Meshes" },
+        { value: "~15", count: { to: 15, prefix: "~" }, label: "Draw Calls (vs 2,200)" },
+        { value: "10", count: { to: 10 }, label: "Body Systems" },
+      ],
+    },
+    timeline: {
+      title: "From raw meshes to a study tool.",
+      description: "How Anatomica went from a dataset to a fast, usable atlas.",
+      items: [
+        { title: "Dataset Research", description: "Chose BodyParts3D for its open licence and FMA-linked structure names." },
+        { title: "Asset Pipeline", description: "Wrote a Node build script to classify, simplify (6.4M → 1.7M triangles) and compress every structure into one GLB." },
+        { title: "3D Viewer", description: "Built the React Three Fiber scene, camera controls, standard views and region framing." },
+        { title: "Performance", description: "Moved to batched meshes and a BVH picking layer, and made ambient occlusion switch off on slower GPUs." },
+        { title: "Study Features", description: "Added dissect layers, system toggles, search, structure details, isolate mode and labels." },
+        { title: "Quiz & Launch", description: "Added the Identify quiz, keyboard shortcuts and attribution, then deployed on Vercel." },
+      ],
+    },
+    roadmap: {
+      title: "Where Anatomica is heading next.",
+      description: "Deeper study tools and wider access.",
+      items: [
+        "Guided Lessons",
+        "Spaced-Repetition Quizzes",
+        "Cross-Section Views",
+        "Mobile & Tablet Controls",
+        "Clinical Case Mode",
+        "Multilingual Labels",
+      ],
+    },
+    cta: {
+      eyebrow: "Final Thoughts",
+      title: "Making anatomy easier to see.",
+      description:
+        "Anatomica shows how careful 3D engineering can turn a huge scientific dataset into a fast, free tool that helps students understand the human body.",
+    },
+  },
+  {
     slug: "deepfake-detection",
     title: "Deepfake Detection",
     eyebrow: "AI / Computer Vision Case Study",
