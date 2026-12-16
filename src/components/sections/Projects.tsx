@@ -32,15 +32,16 @@ const projects: Project[] = [
     imagePosition: "object-left-top",
   },
   {
-    title: "Deepfake Detection",
+    title: "Anatomica",
     year: "2026",
-    type: "AI / Computer Vision Platform (Case Study)",
-    image: "/images/deepfake.webp",
+    type: "Interactive 3D Human Anatomy Atlas",
+    image: "/images/anatomica.webp",
     description:
-      "Detects deepfake videos and images with a fine-tuned MobileNetV2 model and MTCNN face extraction, then guides victims with evidence reports, platform reporting and country-specific legal steps.",
-    tech: ["Python", "TensorFlow", "Flask", "React"],
-    github: "https://github.com/Arihans7/deepfake-detection",
-    caseStudy: "/projects/deepfake-detection",
+      "An interactive 3D atlas of the human body for medical students: 1,658 named structures you can dissect layer by layer, search, isolate and quiz yourself on, rendered in about 15 draw calls with batched meshes.",
+    tech: ["React", "Three.js", "React Three Fiber", "TypeScript"],
+    github: "https://github.com/Arihans7/anatomica-3d",
+    live: "https://anatomica-3d-lake.vercel.app",
+    caseStudy: null,
     featured: false,
   },
 ];

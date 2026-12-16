@@ -30,12 +30,12 @@ const projects: MiniProject[] = [
     live: "https://exam-management-system-psi.vercel.app",
   },
   {
-    title: "AI Vision Suite",
-    type: "Face Recognition & Object Detection",
+    title: "Deepfake Detection",
+    type: "AI / Computer Vision Platform",
     description:
-      "Two real-time computer vision tools: webcam face recognition using 128-D facial encodings, and multi-object detection with YOLOv8.",
-    tech: ["Python", "OpenCV", "YOLOv8", "face_recognition"],
-    github: "https://github.com/Arihans7/ai-ml",
+      "Detects deepfake videos and images with a fine-tuned MobileNetV2 model and MTCNN face extraction, then guides victims with evidence reports, platform reporting and legal steps.",
+    tech: ["Python", "TensorFlow", "Flask", "React"],
+    github: "https://github.com/Arihans7/deepfake-detection",
   },
   {
     title: "Expense Tracker",
